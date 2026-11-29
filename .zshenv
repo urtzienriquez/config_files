@@ -14,4 +14,8 @@
 
 ZDOTDIR=~/.config/zsh
 
-lig() { ~/.config/zsh/scripts/ligatures_toggle.sh }
+# Neovim's :! runs a non-interactive zsh that skips .zshrc: give it the aliases
+# (NVIM_ZSH_ALIASES is set in ~/.config/nvim/lua/options.lua)
+if [[ ! -o interactive && -n $NVIM_ZSH_ALIASES ]]; then
+  source "$ZDOTDIR/.zsh_aliases"
+fi
