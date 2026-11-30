@@ -1,6 +1,42 @@
 vim.pack.add({ "https://github.com/nvim-mini/mini.clue" })
 
 local miniclue = require("mini.clue")
+
+-- <leader>'s groups, labelled only where they have keys (the buffer's, or global ones): a filetype,
+-- a figure's R script or a test file shows what it has, and a label never points at nothing. Their
+-- names are here, once; the keys are set where each plugin is configured.
+local GROUPS = {
+  a = "Add: citations, references, inline code",
+  b = "Buffer format",
+  c = "Compile/run/test",
+  d = "Debug",
+  f = "Find commands",
+  g = "Git commands",
+  m = "Manuscript",
+  r = "REPL",
+  s = "Session",
+  u = "UI",
+  w = "Word documents",
+}
+local function leader_groups()
+  local leader = vim.fn.keytrans(vim.g.mapleader or "\\")
+  local out, seen = {}, {}
+  for _, mode in ipairs({ "n", "x" }) do
+    for _, maps in ipairs({ vim.api.nvim_get_keymap(mode), vim.api.nvim_buf_get_keymap(0, mode) }) do
+      for _, m in ipairs(maps) do
+        local lhs = vim.fn.keytrans(m.lhs)
+        local group = vim.startswith(lhs, leader) and lhs:sub(#leader + 1, #leader + 1)
+        -- (a group: a key after <leader>, and more after it; <leader>h alone is a key, not a group)
+        if group and GROUPS[group] and #lhs > #leader + 1 and not seen[mode .. group] then
+          seen[mode .. group] = true
+          out[#out + 1] = { mode = mode, keys = "<Leader>" .. group, desc = "(" .. GROUPS[group] .. ")" }
+        end
+      end
+    end
+  end
+  return out
+end
+
 miniclue.setup({
   triggers = {
     { mode = { "n", "x" }, keys = "<Leader>" },
@@ -32,13 +68,6 @@ miniclue.setup({
     miniclue.gen_clues.windows(),
     miniclue.gen_clues.square_brackets(),
     miniclue.gen_clues.z(),
-    { mode = "n", keys = "<Leader>f", desc = "(Find commands)" },
-    { mode = "n", keys = "<Leader>g", desc = "(Git commands)" },
-    { mode = "n", keys = "<Leader>u", desc = "(UI)" },
-    { mode = "n", keys = "<Leader>b", desc = "(Buffer format)" },
-    { mode = "n", keys = "<Leader>c", desc = "(Compile/run)" },
-    { mode = { "n", "x" }, keys = "<Leader>d", desc = "(Debug)" },
-    { mode = "n", keys = "<Leader>s", desc = "(Session)" },
-    { mode = { "n", "x" }, keys = "<Leader>w", desc = "(Word documents)" },
+    leader_groups, -- (computed each time the window opens)
   },
 })

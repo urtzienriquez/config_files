@@ -149,7 +149,7 @@ vim.api.nvim_create_autocmd("BufEnter", {
     if not root then
       return
     end
-    vim.keymap.set("n", "<leader>rr", function()
+    vim.keymap.set("n", "<leader>cr", function()
       vim.cmd("write")
       vim.fn.jobstart({ "love", root }, { detach = true })
     end, { buffer = true, desc = "Run Love2D game" })

@@ -5,22 +5,24 @@ local function set_rnvim_keymaps()
   local function opts(desc)
     return vim.tbl_extend("force", o, { desc = desc })
   end
-  vim.keymap.set("n", "<leader>or", "<Plug>RStart", opts("Start R"))
-  vim.keymap.set("n", "<leader>qr", "<Plug>RClose", opts("Close R"))
-  vim.keymap.set("n", "<leader>cd", "<Plug>RSetwd", opts("Set working directory"))
+  -- <leader>r: the REPL, as replent's in other languages (start, quit, send the buffer, directory...)
+  vim.keymap.set("n", "<leader>ro", "<Plug>RStart", opts("Start R"))
+  vim.keymap.set("n", "<leader>rq", "<Plug>RClose", opts("Close R"))
+  vim.keymap.set("n", "<leader>rd", "<Plug>RSetwd", opts("Set working directory"))
   vim.keymap.set("n", "<Enter>", "<Plug>RDSendLine", opts("Send line to R"))
   vim.keymap.set("v", "<Enter>", "<Plug>RSendSelection", opts("Send selection to R"))
-  vim.keymap.set("n", "<leader>sb", "<Plug>RSendFile", opts("Send buffer to R"))
+  vim.keymap.set("n", "<leader>rb", "<Plug>RSendFile", opts("Send buffer to R"))
   vim.keymap.set("n", "<leader>rh", "<Plug>RHelp", opts("R help"))
-  vim.keymap.set("n", "<leader>ro", "<Plug>ROBToggle", opts("Toggle object browser"))
+  vim.keymap.set("n", "<leader>rv", "<Plug>ROBToggle", opts("Toggle object browser (variables)"))
   vim.keymap.set("n", "]]", "<Plug>RNextRChunk", opts("Next R chunk"))
   vim.keymap.set("n", "[[", "<Plug>RPreviousRChunk", opts("Previous R chunk"))
-  if vim.bo.filetype == "rnoweb" then -- (inline code in the file's syntax)
+  -- inline code, in the file's syntax (not in R scripts: they have none)
+  if vim.bo.filetype == "rnoweb" then
     vim.keymap.set("i", "<C-a>c", "\\Sexpr{}<Left>", opts("Add inline R code"))
-    vim.keymap.set("n", "<leader>cc", "i\\Sexpr{}<Left>", opts("Add inline R code"))
-  else
+    vim.keymap.set("n", "<leader>ac", "i\\Sexpr{}<Left>", opts("Add inline R code"))
+  elseif vim.bo.filetype ~= "r" then
     vim.keymap.set("i", "<C-a>c", "`r<Space>`<Esc>i", opts("Add inline R code"))
-    vim.keymap.set("n", "<leader>cc", "i`r<Space>`<Esc>i", opts("Add inline R code"))
+    vim.keymap.set("n", "<leader>ac", "i`r<Space>`<Esc>i", opts("Add inline R code"))
   end
 
   -- (rendering R Markdown and Rnoweb: manuscript.nvim, see plugins/manuscript.lua)

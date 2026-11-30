@@ -3,7 +3,8 @@ vim.opt.rtp:prepend(vim.fn.expand("~/Documents/GitHub/neoffice.nvim") --[[@as st
 require("neoffice").setup({ author = "UEU" })
 
 ----------------------------------------
--- keymaps: <leader>w (Word documents), only in .docx/.odt/.doc buffers (the "neoffice" filetype)
+-- keymaps: <leader>w (Word documents), only in .docx/.odt/.doc buffers (the "neoffice" filetype); as
+-- <leader>m's in manuscripts: b the PDF now, w the PDF on every save, : the command
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "neoffice",
@@ -11,12 +12,15 @@ vim.api.nvim_create_autocmd("FileType", {
     local function map(lhs, cmd, desc, mode)
       vim.keymap.set(mode or "n", lhs, cmd, { buffer = ev.buf, desc = desc })
     end
-    map("<leader>ww", "<Cmd>Neoffice <CR>", "Pick an action")
-    map("<leader>wp", "<Cmd>Neoffice pdf auto on<CR>", "Pick an action")
+    -- the PDF
+    map("<leader>wb", "<Cmd>Neoffice pdf<CR>", "PDF now")
+    map("<leader>ww", "<Cmd>Neoffice pdf auto<CR>", "PDF on every save (on/off)")
+    map("<leader>w:", "<Cmd>Neoffice <CR>", "Neoffice... (pick an action)")
     -- comments
     map("<leader>wc", "<Cmd>Neoffice comments <CR>", "Comments panel")
     map("<leader>wa", "<Cmd>Neoffice comment <CR>", "Add comment", { "n", "x" })
     map("<leader>wr", "<Cmd>Neoffice reply <CR>", "Reply to comment")
+    map("<leader>we", "<Cmd>Neoffice edit <CR>", "Edit comment")
     map("<leader>wx", "<Cmd>Neoffice resolve <CR>", "Resolve / reopen comment")
     map("<leader>wd", "<Cmd>Neoffice delete <CR>", "Delete comment")
     -- tracked changes

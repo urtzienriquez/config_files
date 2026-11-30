@@ -2,10 +2,11 @@ vim.opt.rtp:prepend(vim.fn.expand("~/Documents/GitHub/replent.nvim") --[[@as str
 
 require("replent").setup({
   strategy = "neovim",
-  -- the same keys as R.nvim's in every language: <leader>or / <leader>qr start / stop this file's REPL
+  -- <leader>r: the REPL, the same keys as R.nvim's in every language
   keymaps = {
-    start_python = "<leader>or", start_julia = "<leader>or", start_matlab = "<leader>or",
-    close_python = "<leader>qr", close_julia = "<leader>qr", close_matlab = "<leader>qr",
+    start_python = "<leader>ro", start_julia = "<leader>ro", start_matlab = "<leader>ro",
+    close_python = "<leader>rq", close_julia = "<leader>rq", close_matlab = "<leader>rq",
+    send_buffer = "<leader>rb", sync_cwd = "<leader>rd", julia_instantiate = "<leader>ri",
   },
   repl_commands = { python = "PYTHON_HISTORY=/dev/null python3 -q" },
 })
