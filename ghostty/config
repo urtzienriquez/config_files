@@ -26,6 +26,8 @@ gtk-titlebar = false
 window-decoration = none
 window-theme = ghostty
 
+confirm-close-surface = always
+
 # tabs (tmux-style)
 gtk-toolbar-style = flat
 gtk-tabs-location = top
