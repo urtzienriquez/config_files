@@ -44,7 +44,7 @@ sudo apt install -y dunst gpg curl wget git \
 	golang ripgrep xclip xsel bc rfkill \
 	feh udisks2 poppler-utils locate jq fd-find libglib2.0-bin \
 	file openssh-client \
-	unzip zsh fzf zathura mpv inkscape gimp imv libreoffice \
+	unzip zsh fzf mpv inkscape gimp imv libreoffice \
 	bat lazygit calcurse fastfetch screenkey
 
 mkdir -p ~/.local/bin
@@ -106,6 +106,25 @@ sh autogen.sh
 ./configure
 make
 sudo make install
+cd "$home"
+
+
+####################
+# zathura (built from source with zsh/scripts/build-zathura.sh, kept under
+# Documents/GitHub; upstream develop has the keyboard visual mode). Installs
+# girara, zathura and pdf-poppler to ~/.local; update with zathuraup
+#
+
+sudo apt install -y meson ninja-build pkg-config libglib2.0-dev libgtk-4-dev \
+	libjson-glib-dev libmagic-dev libsqlite3-dev libxxhash-dev libcairo2-dev \
+	libsynctex-dev libseccomp-dev libpoppler-glib-dev python3-sphinx \
+	desktop-file-utils appstream-util
+
+# the libraries go to ~/.local/lib, which the loader does not search
+echo "$home/.local/lib/x86_64-linux-gnu" | sudo tee /etc/ld.so.conf.d/local-user.conf
+sudo ldconfig
+
+"$home/config_files/zsh/scripts/build-zathura.sh"
 cd "$home"
 
 

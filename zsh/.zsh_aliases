@@ -110,6 +110,9 @@ raddbgup() {
     cd - > /dev/null
 }
 
+# update zathura (girara, zathura and pdf-poppler from upstream develop)
+zaup() { ~/.config/zsh/scripts/build-zathura.sh }
+
 # update qutebrowser
 qbup() {
     local qb_dir="/opt/qutebrowser"

@@ -13,6 +13,7 @@ Setup for Debian with:
   - neovim config for a repl workflow for R, julia, python, matlab and various markdown formats
 - tmux, installed and available (e.g. for the `lg`/lazygit popup and the `tm` helper), but not the core session workflow anymore
 - yazi as file manager
+- zathura as PDF viewer, built from upstream develop (for its vim-like visual mode) by `zsh/scripts/build-zathura.sh`, updated with `zathuraup`
 - qutebrowser (built from source) as internet browser
 - fzf: both inside ghostty and as a flotting window for several utilities (e.g., connect to wifi)
 - zotero, run headless as a systemd --user service (`zotero start`/`stop`/`status`/`restart`, see zsh/.zsh_aliases)
