@@ -41,6 +41,9 @@ if vim.env.WAYLAND_DISPLAY then
     },
     cache_enabled = true,
   }
+else
+  -- e.g. on the cluster: copy/paste through the terminal (OSC 52), also via `:connect ssh://`
+  vim.g.clipboard = "osc52"
 end
 vim.o.clipboard = "unnamedplus"
 vim.o.termguicolors = true

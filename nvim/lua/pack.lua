@@ -8,9 +8,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
       end
       vim.cmd("TSUpdate")
     end
-    if name == "blink.cmp" and (kind == "install" or kind == "update") then
-      vim.system({ "cargo", "build", "--release" }, { cwd = ev.data.path }):wait()
-    end
     if name == "LuaSnip" and (kind == "install" or kind == "update") then
       vim.system({ "make", "install_jsregexp" }, { cwd = ev.data.path }):wait()
     end
@@ -52,5 +49,8 @@ for _, name in ipairs({
   "neoffice",
   "manuscript",
 }) do
-  require("plugins." .. name)
+  local ok, err = pcall(require, "plugins." .. name)
+  if not ok then
+    vim.notify(err, vim.log.levels.WARN)
+  end
 end

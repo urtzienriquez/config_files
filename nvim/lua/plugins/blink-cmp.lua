@@ -1,5 +1,5 @@
 vim.pack.add({
-  { src = "https://github.com/saghen/blink.cmp", version = "v1" },
+  { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
   "https://github.com/rafamadriz/friendly-snippets",
   "https://github.com/L3MON4D3/LuaSnip",
 }, { load = function() end })
@@ -53,6 +53,8 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
       },
       signature = { enabled = true, window = { show_documentation = true } },
       cmdline = { enabled = false },
+      -- prebuilt binary is downloaded on release tags; fall back to Lua quietly if that fails
+      fuzzy = { implementation = "prefer_rust" },
     })
     ---@diagnostic enable: missing-fields, assign-type-mismatch, param-type-mismatch
   end,

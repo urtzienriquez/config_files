@@ -1,4 +1,8 @@
-vim.opt.rtp:prepend(vim.fn.expand("~/Documents/GitHub/build.nvim") --[[@as string]])
+local dir = vim.fn.expand("~/Documents/GitHub/build.nvim") --[[@as string]]
+if vim.fn.isdirectory(dir) == 0 then
+  return
+end
+vim.opt.rtp:prepend(dir)
 
 vim.g.build = {
   cxx = "clang++",

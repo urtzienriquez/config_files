@@ -67,6 +67,6 @@ vim.filetype.add({
   },
 })
 
-vim.treesitter.language.add("jnoweb", {
-  path = "/home/urtzi/.local/share/nvim/site/parser/jnoweb.so",
-})
+-- No absolute path: found as parser/jnoweb.so on the runtimepath (stdpath("data")/site),
+-- so it resolves per machine, also on remotes via `:connect ssh://`
+vim.treesitter.language.add("jnoweb")

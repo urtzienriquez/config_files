@@ -1,4 +1,8 @@
-vim.opt.rtp:prepend(vim.fn.expand("~/Documents/GitHub/citeref.nvim") --[[@as string]])
+local dir = vim.fn.expand("~/Documents/GitHub/citeref.nvim") --[[@as string]]
+if vim.fn.isdirectory(dir) == 0 then
+  return
+end
+vim.opt.rtp:prepend(dir)
 
 require("citeref").setup({
   backend = "fzf",

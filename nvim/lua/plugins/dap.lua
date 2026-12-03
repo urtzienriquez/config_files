@@ -1,5 +1,9 @@
 vim.pack.add({ "https://github.com/mfussenegger/nvim-dap" })
-vim.opt.rtp:prepend(vim.fn.expand("~/Documents/GitHub/nvim-dapper") --[[@as string]])
+local dir = vim.fn.expand("~/Documents/GitHub/nvim-dapper") --[[@as string]]
+if vim.fn.isdirectory(dir) == 0 then
+  return
+end
+vim.opt.rtp:prepend(dir)
 
 local dap = require("dap")
 local dapper = require("dapper")
