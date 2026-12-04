@@ -4,4 +4,6 @@ if vim.fn.isdirectory(dir) == 0 then
 end
 vim.opt.rtp:prepend(dir)
 
-require("nightfox").setup()
+require("nightfox").setup({
+  style = "nvimfox",
+})

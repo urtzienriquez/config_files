@@ -32,9 +32,9 @@ _sync_bat_theme() {
   else
     # bootstrap fallback for before the first qtile theme toggle ever runs
     if gsettings get org.gnome.desktop.interface color-scheme | grep -q light; then
-      export BAT_THEME="dayfox"
+      export BAT_THEME="nvim_light"
     else
-      export BAT_THEME="nightfox"
+      export BAT_THEME="nvim_dark"
     fi
     print -r -- "$BAT_THEME" > "$BAT_THEME_FILE"
   fi
@@ -211,7 +211,7 @@ export FZF_DEFAULT_OPTS_FILE="$HOME/.config/zsh/.fzf_config"
 export FZF_DEFAULT_COMMAND='rg --files --hidden --no-ignore-vcs -g "!node_modules" -g "!.git" -g "!go"'
 
 export FZF_CTRL_T_OPTS="
-  --preview 'bat -p --color=always --theme=\$(cat \$HOME/.config/zsh/.bat_theme 2>/dev/null || echo nightfox) {}'
+  --preview 'bat -p --color=always --theme=\$(cat \$HOME/.config/zsh/.bat_theme 2>/dev/null || echo nvim_dark) {}'
   --preview-window 'border-sharp'
   --bind 'ctrl-v:toggle-preview'"
 

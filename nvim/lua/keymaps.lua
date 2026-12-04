@@ -189,13 +189,10 @@ vim.api.nvim_create_autocmd("UIEnter", {
       vim.notify("line numbers " .. (vim.wo.number and "enabled" or "disabled"), vim.log.levels.INFO)
     end, { desc = "Toggle All Line Numbers" })
     vim.keymap.set("n", "<leader>ub", function()
-      if vim.o.background == "dark" then
-        vim.cmd.colorscheme("dayfox")
-        vim.notify("colorscheme = dayfox", vim.log.levels.INFO)
-      else
-        vim.cmd.colorscheme("nightfox")
-        vim.notify("colorscheme = nightfox", vim.log.levels.INFO)
-      end
+      -- nightfox.nvim follows 'background' within the active family
+      -- (nvimfox <-> nvimfox-light, nightfox <-> dayfox).
+      vim.o.background = vim.o.background == "dark" and "light" or "dark"
+      vim.notify("colorscheme = " .. tostring(vim.g.colors_name), vim.log.levels.INFO)
     end, { desc = "Toggle Background" })
     vim.keymap.set("n", "<leader>ux", function()
       vim.o.conceallevel = vim.o.conceallevel > 0 and 0 or 2

@@ -163,17 +163,16 @@ def update_fzf_config(is_dark: bool):
 --bind 'ctrl-u:preview-up,ctrl-d:preview-down'
 --bind 'ctrl-r:first,ctrl-e:last'
 """
-    color = (
-        "--color=dark,pointer:#fce094,gutter:#192330,bg+:#131a24"
-        if is_dark
-        else "--color=light,pointer:#fce094,gutter:#f6f2ee,bg+:#e4dcd4"
-    )
-    FZF_CONFIG.write_text(f"{color}\n{base}")
+    # fzf's own default colors. Its default base scheme assumes a dark
+    # background, so light mode only selects fzf's built-in light scheme.
+    color = "" if is_dark else "--color=light\n"
+    FZF_CONFIG.write_text(f"{color}{base}")
 
 
 def update_bat_theme_file(is_dark: bool):
     BAT_THEME_FILE.parent.mkdir(parents=True, exist_ok=True)
-    BAT_THEME_FILE.write_text("nightfox" if is_dark else "dayfox")
+    # bat theme names (~/.config/bat/themes), matching nvimfox's palette
+    BAT_THEME_FILE.write_text("nvim_dark" if is_dark else "nvim_light")
 
 
 def toggle_colorscheme(qtile):
