@@ -3,7 +3,7 @@ import subprocess
 
 colors = {
     "bg": "#07080d",
-    "primary": "#FCE094",
+    "primary": "#fce094",
     "secondary": "#9b9ea4",
     "disabled": "#9b9ea4",
     "disabled_ws": "#8cf8f7",
