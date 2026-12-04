@@ -12,7 +12,7 @@ tabbar tabbox {
 
 tabbar tab {
   background-color: #07080d;
-  color: #e0e2ea;
+  color: #d2d4db;
   border-radius: 0;
   min-height: 0;
   padding: 1px 10px;
@@ -25,7 +25,7 @@ tabbar tab:not(:selected) label {
 }
 
 tabbar tab:selected label {
-  color: #e0e2ea;
+  color: #d2d4db;
   font-weight: bold;
 }
 
