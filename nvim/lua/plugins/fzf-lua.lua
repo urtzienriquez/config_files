@@ -60,21 +60,6 @@ local function fzf_setup()
 
   fzf_lua = require("fzf-lua")
 
-  require("fzf-lua.providers.ui_select").register({
-    winopts = {
-      row = 0.5,
-      col = 0.5,
-      width = 0.5,
-      height = 0.5,
-      border = "rounded",
-    },
-  })
-end
-
--- first vim.ui.select call triggers the registration
-vim.ui.select = function(...)
-  fzf_setup()
-  return vim.ui.select(...)
 end
 
 local function fzf_get()
