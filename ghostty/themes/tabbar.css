@@ -1,5 +1,5 @@
 tabbar .box {
-  background-color: #000000;
+  background-color: #07080d;
   box-shadow: none;
   padding: 0;
 }
@@ -11,8 +11,8 @@ tabbar tabbox {
 }
 
 tabbar tab {
-  background-color: #000000;
-  color: #aeafb0;
+  background-color: #07080d;
+  color: #e0e2ea;
   border-radius: 0;
   min-height: 0;
   padding: 1px 10px;
@@ -21,28 +21,28 @@ tabbar tab {
 
 tabbar tab label,
 tabbar tab:not(:selected) label {
-  color: #71839b;
+  color: #9b9ea4;
 }
 
 tabbar tab:selected label {
-  color: #aeafb0;
+  color: #e0e2ea;
   font-weight: bold;
 }
 
 tabbar tab:hover,
 tabbar tab:active {
-  background-color: #121821;
+  background-color: #2c2e33;
 }
 
 tabbar tab:selected:hover,
 tabbar tab:selected:active {
-  background-color: #121821;
+  background-color: #2c2e33;
 }
 
 tabbar tabbox.single-tab tab,
 tabbar tabbox.single-tab tab:hover,
 tabbar tabbox.single-tab tab:active {
-  background: #192330;
+  background: #14161b;
 }
 
 tabbar tab indicator {
