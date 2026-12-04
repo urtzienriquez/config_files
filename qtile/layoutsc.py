@@ -29,8 +29,8 @@ def _other_zotero(win):
 
 def init_layout_theme():
     return {
-        "border_focus": "#ff966c",
-        "border_normal": "#000000",
+        "border_focus": "#fce094",
+        "border_normal": "#07080d",
         "border_width": 2,
         "margin": 0,
     }
@@ -43,15 +43,15 @@ layouts = [
     layout.Max(**layout_theme),
     layout.TreeTab(
         **layout_theme,
-        active_bg="#d79922",
-        active_fg="#000000",
-        inactive_bg="#458587",
+        active_bg="#fce094",
+        active_fg="#07080d",
+        inactive_bg="#2c2e33",
     ),
 ]
 
 
 floating_layout = layout.Floating(
-    border_focus="#589ed7",
+    border_focus="#a6dbff",
     border_width=2,
     float_rules=[
         *layout.Floating.default_float_rules,

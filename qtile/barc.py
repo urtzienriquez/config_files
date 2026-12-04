@@ -2,15 +2,15 @@ from libqtile import bar, widget
 import subprocess
 
 colors = {
-    "bg": "#000000",
+    "bg": "#07080d",
     "primary": "#FCE094",
-    "secondary": "#707880",
-    "disabled": "#707880",
-    "disabled_ws": "#63cdcf",
-    "alert": "#A54242",
-    "urgent": "#bd2c40",
-    "magenta": "#c099ff",
-    "cyan": "#63cdcf",
+    "secondary": "#9b9ea4",
+    "disabled": "#9b9ea4",
+    "disabled_ws": "#8cf8f7",
+    "alert": "#ffc0b9",
+    "urgent": "#ffc0b9",
+    "magenta": "#ffcaff",
+    "cyan": "#8cf8f7",
 }
 
 FONT = "JetBrainsMonoNerdFont"
