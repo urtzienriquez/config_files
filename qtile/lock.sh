@@ -10,7 +10,7 @@ saved=$(cat "$KBD_LED" 2>/dev/null)
 { [ -z "$saved" ] || [ "$saved" = 0 ]; } && saved=3
 echo 0 > "$KBD_LED" 2>/dev/null
 
-swaylock -c 14161b
+swaylock -c 17191e
 
 echo "$saved" > "$KBD_LED" 2>/dev/null
 # in case the idle lock (smartlock.sh) left the outputs off

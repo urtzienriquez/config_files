@@ -5,16 +5,16 @@
     font = JetBrainsMonoNF 11
 
 [urgency_low]
-    background = "#14161b"
-    foreground = "#d2d4db"
-    frame_color = "#9b9ea4"
+    background = "#17191e"
+    foreground = "#c4c6cd"
+    frame_color = "#7d8086"
 
 [urgency_normal]
-    background = "#14161b"
-    foreground = "#d2d4db"
-    frame_color = "#9b9ea4"
+    background = "#17191e"
+    foreground = "#c4c6cd"
+    frame_color = "#7d8086"
 
 [urgency_critical]
-    background = "#14161b"
-    foreground = "#ffc0b9"
-    frame_color = "#ffc0b9"
+    background = "#17191e"
+    foreground = "#cf9c96"
+    frame_color = "#cf9c96"

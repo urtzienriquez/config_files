@@ -3,14 +3,14 @@ import subprocess
 
 colors = {
     "bg": "#07080d",
-    "primary": "#fce094",
-    "secondary": "#9b9ea4",
-    "disabled": "#9b9ea4",
-    "disabled_ws": "#8cf8f7",
-    "alert": "#ffc0b9",
-    "urgent": "#ffc0b9",
-    "magenta": "#ffcaff",
-    "cyan": "#8cf8f7",
+    "primary": "#cdb779",
+    "secondary": "#7d8086",
+    "disabled": "#7d8086",
+    "disabled_ws": "#6fc6c5",
+    "alert": "#cf9c96",
+    "urgent": "#cf9c96",
+    "magenta": "#cfa4cf",
+    "cyan": "#6fc6c5",
 }
 
 FONT = "JetBrainsMonoNerdFont"

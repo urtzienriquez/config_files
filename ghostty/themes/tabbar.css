@@ -12,7 +12,7 @@ tabbar tabbox {
 
 tabbar tab {
   background-color: #07080d;
-  color: #d2d4db;
+  color: #c4c6cd;
   border-radius: 0;
   min-height: 0;
   padding: 1px 10px;
@@ -21,11 +21,11 @@ tabbar tab {
 
 tabbar tab label,
 tabbar tab:not(:selected) label {
-  color: #9b9ea4;
+  color: #7d8086;
 }
 
 tabbar tab:selected label {
-  color: #d2d4db;
+  color: #c4c6cd;
   font-weight: bold;
 }
 
@@ -42,7 +42,7 @@ tabbar tab:selected:active {
 tabbar tabbox.single-tab tab,
 tabbar tabbox.single-tab tab:hover,
 tabbar tabbox.single-tab tab:active {
-  background: #14161b;
+  background: #17191e;
 }
 
 tabbar tab indicator {
