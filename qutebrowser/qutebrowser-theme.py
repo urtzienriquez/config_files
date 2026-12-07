@@ -24,16 +24,32 @@ c.colors.statusbar.normal.bg = "#17191e"
 c.colors.statusbar.normal.fg = "#c4c6cd"
 c.colors.statusbar.command.bg = "#17191e"
 c.colors.statusbar.command.fg = "#c4c6cd"
-# tabs, like Neovim's tabline: grey unselected tabs, selected on the background
-c.colors.tabs.bar.bg = "#17191e"
+# tabs, like Neovim's tabline: grey unselected tabs, selected on the background.
+# Unselected titles muted (no editor below the bar to connect the selected tab).
+c.colors.tabs.bar.bg = "#2c2e33"
 c.colors.tabs.odd.bg = "#2c2e33"
 c.colors.tabs.even.bg = "#2c2e33"
-c.colors.tabs.odd.fg = "#c4c6cd"
-c.colors.tabs.even.fg = "#c4c6cd"
+c.colors.tabs.odd.fg = "#7d8086"
+c.colors.tabs.even.fg = "#7d8086"
 c.colors.tabs.selected.odd.bg = "#17191e"
 c.colors.tabs.selected.even.bg = "#17191e"
 c.colors.tabs.selected.odd.fg = "#c4c6cd"
 c.colors.tabs.selected.even.fg = "#c4c6cd"
+# selected tab in bold, like Neovim's TabLineSel
+c.fonts.tabs.selected = "bold default_size default_family"
+# pinned tabs look like the other tabs
+c.colors.tabs.pinned.odd.bg = "#2c2e33"
+c.colors.tabs.pinned.even.bg = "#2c2e33"
+c.colors.tabs.pinned.odd.fg = "#7d8086"
+c.colors.tabs.pinned.even.fg = "#7d8086"
+c.colors.tabs.pinned.selected.odd.bg = "#17191e"
+c.colors.tabs.pinned.selected.even.bg = "#17191e"
+c.colors.tabs.pinned.selected.odd.fg = "#c4c6cd"
+c.colors.tabs.pinned.selected.even.fg = "#c4c6cd"
+# tab load indicator
+c.colors.tabs.indicator.start = "#86b1cf"
+c.colors.tabs.indicator.stop = "#90b89a"
+c.colors.tabs.indicator.error = "#cf9c96"
 # downloads bar
 c.colors.downloads.bar.bg = "#17191e"
 
