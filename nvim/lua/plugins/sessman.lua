@@ -4,9 +4,8 @@ if vim.fn.isdirectory(dir) == 0 then
 end
 vim.opt.rtp:prepend(dir)
 
-vim.g.sessman_exclude = {
-  "repl://*", -- (replent's REPLs)
-}
+-- Saved sessions are kept up to date (terminals and replent's REPLs included)
+vim.g.sessman_autosave = true
 
 vim.keymap.set("n", "<leader>ss", "<Cmd>Session<CR>", { desc = "session manager" })
 vim.keymap.set("n", "<leader>sc", "<Cmd>Session connect<CR>", { desc = "Connect to a server" })
