@@ -12,8 +12,28 @@ local function fzf_setup()
 
   local actions = require("fzf-lua").actions
 
+  -- inside the minibuffer, if minibuffer.nvim is loaded: its integration's options
+  -- (minibuffer.integrations.fzf), plus zindex >= 200, for fzf-lua not to size the window against
+  -- 'cmdheight', which the minibuffer itself raises (it shrank on each re-layout, e.g. on <F4>);
+  -- and above 201 (the minibuffer's window), for builtin previews (citeref's) to be drawn over it
+  local in_mb = pcall(require, "minibuffer")
   require("fzf-lua").setup({
-    defaults = { no_header_i = true, file_icons = false, actions = { ["ctrl-q"] = actions.file_sel_to_qf } },
+    winopts = in_mb and {
+      height = 0.35,
+      width = 1,
+      row = 1, -- (at the bottom, as the minibuffer is: builtin previews, e.g. citeref's, are placed from it)
+      col = 0.50,
+      border = "none",
+      backdrop = 100,
+      relative = "minibuffer",
+      zindex = 210,
+      winhl = true,
+      -- builtin previews (citeref's) with a border of their own: the default "border-fused" one
+      -- has ┬/┴ corners, to join the main window's border, which the minibuffer has none of
+      preview = { hidden = "hidden", border = "rounded" },
+    } or nil,
+    hls = in_mb and { normal = "Normal" } or nil,
+    defaults = { previewer = "bat", no_header_i = true, file_icons = false, actions = { ["ctrl-q"] = actions.file_sel_to_qf } },
     keymap = {
       builtin = {
         false,
@@ -55,12 +75,20 @@ local function fzf_setup()
     },
     grep = { actions = { ["ctrl-f"] = { actions.grep_lgrep }, ["ctrl-g"] = false } },
     buffers = { actions = { ["ctrl-x"] = { fn = actions.buf_del, reload = true } } },
-    fzf_opts = { ["--multi"] = true, ["--bind"] = "tab:toggle+down,shift-tab:toggle+up" },
+    fzf_opts = {
+      ["--multi"] = true,
+      ["--bind"] = "tab:toggle+down,shift-tab:toggle+up",
+      ["--no-separator"] = in_mb or nil,
+    },
   })
 
   fzf_lua = require("fzf-lua")
 
 end
+
+-- set up now, not on first use: plugins that call require("fzf-lua") directly (citeref, replent)
+-- then get these options too (e.g. the minibuffer's window)
+fzf_setup()
 
 local function fzf_get()
   if not fzf_lua then

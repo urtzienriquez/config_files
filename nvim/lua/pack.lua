@@ -23,6 +23,7 @@ vim.cmd("packadd nvim.undotree")
 -- plugins
 
 for _, name in ipairs({
+  "minibuffer", -- (first: it wraps nvim_open_win, vim.ui.select/input)
   "dirvish",
   "mini-clue",
   "nvim-surround",
