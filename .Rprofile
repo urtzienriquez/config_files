@@ -1,6 +1,7 @@
 # rls (the R language server): share this session's objects (data frame columns, ...) with the
-# nvim that started it
-if (interactive() && nzchar(Sys.getenv("RLS_ID")) && file.exists("~/.local/share/rls/console.R")) {
+# nvim that started it (not the debugger's R: rdap sets RDAP, and its program isn't the console)
+if (interactive() && nzchar(Sys.getenv("RLS_ID")) && !nzchar(Sys.getenv("RDAP")) &&
+    file.exists("~/.local/share/rls/console.R")) {
   source("~/.local/share/rls/console.R")
 }
 

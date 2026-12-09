@@ -64,12 +64,13 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.filetype.add({
   extension = {
     jnw = "jnoweb",
+    jmd = "jmd", -- Julia Markdown (Weave)
   },
 })
 
--- R Markdown and Quarto are Markdown to treesitter: the markdown parser's injections highlight
--- each chunk in its language ({r}, {julia}, {python}, ...) and the YAML front matter
-vim.treesitter.language.register("markdown", { "rmd", "quarto" })
+-- R Markdown, Quarto and Julia Markdown are Markdown to treesitter: the markdown parser's
+-- injections highlight each chunk in its language ({r}, {julia}, {python}, ...) and the YAML
+vim.treesitter.language.register("markdown", { "rmd", "quarto", "jmd" })
 
 -- No absolute path: found as parser/jnoweb.so on the runtimepath (stdpath("data")/site),
 -- so it resolves per machine, also on remotes via `:connect ssh://`

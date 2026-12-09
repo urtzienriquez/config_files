@@ -29,7 +29,11 @@ vim.keymap.set("n", "gK", function()
   end, function(results)
     for _, r in pairs(results) do
       if r.result and r.result.contents then
-        pcall(vim.api.nvim_win_close, vim.fn.bufwinid("lsp://help"), true) -- (one help split at a time)
+        -- (one help split at a time, wherever the old one is: tab pages too)
+        local old = vim.fn.bufnr("lsp://help")
+        if old ~= -1 then
+          vim.api.nvim_buf_delete(old, { force = true })
+        end
         vim.cmd(vim.fn.winwidth(0) < 80 and "topleft 20new" or "20new")
         vim.bo.buftype, vim.bo.bufhidden, vim.bo.filetype = "nofile", "wipe", "markdown"
         vim.api.nvim_buf_set_name(0, "lsp://help")

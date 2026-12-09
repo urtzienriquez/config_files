@@ -24,8 +24,8 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
         lua = { "stylua" },
         python = { "black" },
         fortran = { "fprettify" },
-        -- r: rls formats it (styler, in its worker R), through lsp_format = "fallback"
-        julia = { "juliafmt" },
+        -- r and julia: rls and jls format them (styler; JuliaFormatter with ~/.JuliaFormatter.toml),
+        -- through lsp_format = "fallback"
       },
       formatters = {
         injected = {
@@ -38,6 +38,7 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
               yaml = { "prettier" },
               latex = { "latexindent" },
               r = { "styler" },
+              julia = { "juliafmt" },
             },
           },
         },
@@ -73,18 +74,34 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
         },
         juliafmt = {
           command = "julia",
+          -- (from the file's folder: its project's .JuliaFormatter.toml, else ~/.JuliaFormatter.toml)
+          cwd = function(_, ctx)
+            return ctx.dirname
+          end,
           args = {
-            "--project=@lang_serv",
             "--startup-file=no",
             "-e",
             [[
+              # JuliaFormatter: from the load path, else from any environment of the depot that has
+              # it (as jls finds it)
+              if Base.identify_package("JuliaFormatter") === nothing
+                envs = joinpath(first(DEPOT_PATH), "environments")
+                for e in readdir(envs; join = true)
+                  f = joinpath(e, "Project.toml")
+                  if isfile(f) && occursin(r"^JuliaFormatter\s*="m, read(f, String))
+                    push!(LOAD_PATH, e)
+                    break
+                  end
+                end
+              end
               using JuliaFormatter
+              # (the options of the nearest .JuliaFormatter.toml, as jls uses: ~/.JuliaFormatter.toml)
               text = read(stdin, String)
-              formatted = format_text(text,
-                always_for_in = true,
-                separate_kwargs_with_semicolon = true,
-              )
-              print(formatted)
+              cfg = JuliaFormatter.find_config_file(pwd())
+              opts = cfg === nothing ? Dict{Symbol,Any}() :
+                Dict{Symbol,Any}(Symbol(k) => v for (k, v) in JuliaFormatter.TOML.parsefile(cfg)
+                                 if !(k in ("style", "ignore", "verbose", "overwrite", "format_markdown")))
+              print(format_text(text; opts...))
             ]],
           },
           stdin = true,

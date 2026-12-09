@@ -14,7 +14,7 @@ return {
       require("replent").send("using Test\n" .. cmd.arguments[1], "julia")
     end,
   },
-  filetypes = { "julia", "quarto" },
+  filetypes = { "julia", "quarto", "jnoweb", "jmd" },
   root_dir = function(buf, on_dir)
     -- a Quarto document: only if it has Julia chunks (```{julia})
     if vim.bo[buf].filetype == "quarto"
