@@ -5,10 +5,7 @@ end
 vim.opt.rtp:prepend(dir)
 
 vim.g.sessman_exclude = {
-  "R-console",
-  "term://*:julia*",
-  "term://*:python*",
-  "term://*:matlab*",
+  "repl://*", -- (replent's REPLs)
 }
 
 vim.keymap.set("n", "<leader>ss", "<Cmd>Session<CR>", { desc = "session manager" })

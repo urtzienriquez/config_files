@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
         lua = { "stylua" },
         python = { "black" },
         fortran = { "fprettify" },
-        r = { "styler" },
+        -- r: rls formats it (styler, in its worker R), through lsp_format = "fallback"
         julia = { "juliafmt" },
       },
       formatters = {

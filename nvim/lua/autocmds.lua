@@ -30,21 +30,6 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Better wrapping for prose files",
 })
 
--- Set pandoc syntax for markdown-like files
-vim.api.nvim_create_autocmd("BufEnter", {
-  group = vim.api.nvim_create_augroup("pandoc-syntax", { clear = true }),
-  pattern = { "*.Rmd", "*.rmd", "*.qmd", "*.Qmd", "*.jmd", "*.Jmd", "*.md" },
-  callback = function()
-    vim.schedule(function()
-      local ft = vim.bo.filetype
-      if ft == "rmd" or ft == "quarto" or ft == "markdown" then
-        vim.cmd("setlocal syntax=pandoc")
-      end
-    end)
-  end,
-  desc = "Set pandoc syntax for markdown-like files",
-})
-
 -- Set tex syntax for plaintex files
 vim.api.nvim_create_autocmd("BufEnter", {
   group = vim.api.nvim_create_augroup("latex-syntax", { clear = true }),
@@ -57,8 +42,9 @@ vim.api.nvim_create_autocmd("BufEnter", {
       end)
     end
   end,
-  desc = "Set pandoc syntax for markdown-like files",
+  desc = "Set tex syntax for plaintex files",
 })
+
 -- Diagnostics: signs and virtual text
 vim.api.nvim_create_autocmd("VimEnter", {
   group = vim.api.nvim_create_augroup("diagnostics-config", { clear = true }),

@@ -10,6 +10,6 @@ require("citeref").setup({
   default_latex_format = "parencite",
   picker = { rnoweb_labels = "tex_only" },
   -- <leader>aX in normal mode as <C-a>X in insert mode: a citation (aa), and the rest as citeref's
-  -- (inline code, ac / <C-a>c, is R.nvim's and jnoweb's: plugins/r-nvim.lua, after/ftplugin/jnoweb.lua)
+  -- (inline code, ac / <C-a>c: plugins/replent.lua, after/ftplugin/jnoweb.lua)
   keymaps = { cite_n = "<leader>aa" },
 })
