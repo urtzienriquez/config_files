@@ -240,3 +240,14 @@ vim.api.nvim_create_autocmd("BufEnter", {
   end,
   desc = "Scroll to the bottom ghostty scrollback",
 })
+
+-- Equalize windows in all tabs when the terminal is resized
+vim.api.nvim_create_autocmd("VimResized", {
+  group = vim.api.nvim_create_augroup("resize-splits", { clear = true }),
+  callback = function()
+    local tab = vim.fn.tabpagenr()
+    vim.cmd("tabdo wincmd =")
+    vim.cmd("tabnext " .. tab)
+  end,
+  desc = "Equalize splits on terminal resize",
+})
