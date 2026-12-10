@@ -2,38 +2,31 @@ vim.pack.add({ "https://github.com/ibhagwan/fzf-lua" })
 
 local fzf = {}
 
----@type fzf-lua?
-local fzf_lua = nil
-
 local function fzf_setup()
-  if fzf_lua then
-    return
-  end
-
   local actions = require("fzf-lua").actions
 
   -- inside the minibuffer, if minibuffer.nvim is loaded: its integration's options
   -- (minibuffer.integrations.fzf), plus zindex >= 200, for fzf-lua not to size the window against
   -- 'cmdheight', which the minibuffer itself raises (it shrank on each re-layout, e.g. on <F4>);
-  -- and above 201 (the minibuffer's window), for builtin previews (citeref's) to be drawn over it
+  -- and above 201 (the minibuffer's window), for the builtin previewer's float to be drawn over it
   local in_mb = pcall(require, "minibuffer")
   require("fzf-lua").setup({
     winopts = in_mb and {
       height = 0.35,
       width = 1,
-      row = 1, -- (at the bottom, as the minibuffer is: builtin previews, e.g. citeref's, are placed from it)
+      row = 1, -- (at the bottom, as the minibuffer is: the builtin previewer's float is placed from it)
       col = 0.50,
       border = "none",
       backdrop = 100,
       relative = "minibuffer",
       zindex = 210,
       winhl = true,
-      -- builtin previews (citeref's) with a border of their own: the default "border-fused" one
+      -- builtin previews with a border of their own: the default "border-fused" one
       -- has ┬/┴ corners, to join the main window's border, which the minibuffer has none of
       preview = { hidden = "hidden", border = "rounded" },
     } or nil,
     hls = in_mb and { normal = "Normal" } or nil,
-    defaults = { previewer = "bat", no_header_i = true, file_icons = false, actions = { ["ctrl-q"] = actions.file_sel_to_qf } },
+    defaults = { no_header_i = true, file_icons = false, actions = { ["ctrl-q"] = actions.file_sel_to_qf } },
     keymap = {
       builtin = {
         false,
@@ -82,22 +75,14 @@ local function fzf_setup()
     },
   })
 
-  fzf_lua = require("fzf-lua")
-
 end
 
--- set up now, not on first use: plugins that call require("fzf-lua") directly (citeref, replent)
--- then get these options too (e.g. the minibuffer's window)
-fzf_setup()
+-- set up on first use, not at startup: whatever loads fzf-lua first (these keymaps, :FzfLua, or
+-- plugins that call require("fzf-lua") directly, e.g. citeref, replent) gets these options
+require("on_require")("fzf-lua", fzf_setup)
 
 local function fzf_get()
-  if not fzf_lua then
-    fzf_setup()
-  end
-  if not fzf_lua then
-    error("fzf-lua failed to initialize")
-  end
-  return fzf_lua
+  return require("fzf-lua")
 end
 
 local function fzf_call(name)

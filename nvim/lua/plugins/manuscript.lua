@@ -36,4 +36,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-require("manuscript").setup({ latex = "pdflatex" })
+-- set up on first use, not at startup: when anything loads manuscript (its commands)
+require("on_require")("manuscript", function(manuscript)
+  manuscript.setup({ latex = "pdflatex" })
+end)

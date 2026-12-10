@@ -82,8 +82,8 @@ end
 vim.o.foldtext = "v:lua.custom_foldtext()"
 
 -- spelling (deferred: loading/compiling the spellfile is synchronous and slow)
-vim.async.run(function()
-  vim.async.sleep(0)
+-- (vim.schedule, not vim.async: that module alone took ~0.8 ms to load at startup)
+vim.schedule(function()
   vim.o.spell = true
   vim.o.spelllang = "en_us"
   vim.o.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"

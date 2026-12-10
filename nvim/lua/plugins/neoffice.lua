@@ -4,7 +4,10 @@ if vim.fn.isdirectory(dir) == 0 then
 end
 vim.opt.rtp:prepend(dir)
 
-require("neoffice").setup({ author = "UEU" })
+-- set up on first use, not at startup: when anything loads neoffice (a .docx/.odt opened, its commands)
+require("on_require")("neoffice", function(neoffice)
+  neoffice.setup({ author = "UEU" })
+end)
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "neoffice",
