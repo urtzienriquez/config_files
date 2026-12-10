@@ -67,7 +67,6 @@ floating_layout = layout.Floating(
         Match(title="fzf-nova"),  # fzf-nova
         Match(title="yazi"),  # yazi
         Match(title="qeditor"),  # nvim editor in qutebrowser
-        Match(wm_class="qtile-keys"),  # qtile keys helper
         Match(title="branchdialog"),  # gitk
         Match(title="pinentry"),  # GPG key password entry
         # Zotero LibreOffice citation popup (no window roles on Wayland, so
@@ -77,8 +76,8 @@ floating_layout = layout.Floating(
         # window opened while another one (the main window) exists
         Match(wm_class="Zotero", func=_other_zotero),
         Match(wm_class="love-11.5"),
-        Match(wm_class="gksqt"),
-        Match(wm_class="r_x11"),
+        # Match(wm_class="gksqt"), # julia plots
+        # Match(wm_class="r_x11"), # R plots
         Match(wm_class=re.compile(r".*Game$")),  # my own games (X11 class ends in "Game")
     ],
 )
