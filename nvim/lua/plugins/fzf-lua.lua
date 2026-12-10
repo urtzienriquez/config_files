@@ -91,6 +91,14 @@ local function fzf_call(name)
   end
 end
 
+-- vim.ui.select is fzf-lua's (in the minibuffer, with the winopts above), loaded on first use:
+-- this stub loads fzf-lua (running fzf_setup), registers fzf-lua's ui_select in its place, and
+-- hands it the call; from then on vim.ui.select is fzf-lua's own
+vim.ui.select = function(...)
+  fzf_get().register_ui_select({}, true)
+  return vim.ui.select(...)
+end
+
 fzf.builtin = fzf_call("builtin")
 fzf.files = fzf_call("files")
 fzf.zoxide = fzf_call("zoxide")
