@@ -28,10 +28,17 @@ local function ghostty_chord(key)
     "-m", "shift", "-m", "alt", "-m", "ctrl" })
 end
 
+-- inside a Rex pane (rextty): at an nvim edge, ask rextty to move to the next pane
+local rex_nav = vim.env.TERM_PROGRAM == "rex" and vim.fn.executable("rex") == 1
+local rex_dirs = { h = "left", j = "down", k = "up", l = "right" }
+
 local function nav(dir)
   local win = vim.fn.winnr()
   vim.cmd("wincmd " .. dir)
-  if ghostty_nav and vim.fn.winnr() == win then
+  if vim.fn.winnr() ~= win then return end
+  if rex_nav then
+    vim.system({ "rex", "--autostart=false", "-C", "rextty", "do", "pane.focus", "direction=" .. rex_dirs[dir] })
+  elseif ghostty_nav then
     ghostty_chord(dir) -- at an nvim edge: hand off to ghostty
   end
 end
