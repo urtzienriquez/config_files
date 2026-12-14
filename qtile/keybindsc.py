@@ -11,7 +11,7 @@ from groupsc import groups
 
 mod = "mod4"
 alt = "mod1"
-terminal = "ghostty"
+terminal = "rextty"
 
 
 def swap_screens():
