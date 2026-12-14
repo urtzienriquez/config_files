@@ -8,7 +8,7 @@
 -- a call's arguments, show rls's items again after ", " (and on a new line after a trailing ",")
 local function reshow_after_comma(buf)
   vim.api.nvim_create_autocmd("TextChangedI", {
-    buffer = buf,
+    buf = buf,
     group = vim.api.nvim_create_augroup("rls-reshow-" .. buf, { clear = true }),
     callback = function()
       -- (after blink's own handling of the key, which hides the menu on a space)
@@ -45,7 +45,7 @@ return {
   commands = {
     -- "▶ Run test": this test_that() in the R console (replent's)
     ["rls.runTest"] = function(cmd)
-      local path = vim.uri_to_fname(cmd.arguments[1]):gsub("\\", "\\\\"):gsub('"', '\\"')
+      local path = vim.uri.to_fname(cmd.arguments[1]):gsub("\\", "\\\\"):gsub('"', '\\"')
       local desc = cmd.arguments[2]:gsub("\\", "\\\\"):gsub('"', '\\"')
       require("replent").send(string.format('testthat::test_file("%s", desc = "%s")', path, desc), "r")
     end,
@@ -82,6 +82,6 @@ return {
     reshow_after_comma(buf)
     -- "▶ Run test" lenses on test_that() (run one: grl)
     vim.lsp.codelens.enable(true, { bufnr = buf })
-    vim.keymap.set("n", "grl", vim.lsp.codelens.run, { buffer = buf, desc = "Run code lens" })
+    vim.keymap.set("n", "grl", vim.lsp.codelens.run, { buf = buf, desc = "Run code lens" })
   end,
 }

@@ -45,7 +45,7 @@ function M.setup(bufnr)
       local key = vim.api.nvim_replace_termcodes("<Tab>", true, false, true)
       vim.api.nvim_feedkeys(key, "n", false)
     end
-  end, { buffer = bufnr, desc = "LaTeX → Unicode (or Tab)" })
+  end, { buf = bufnr, desc = "LaTeX → Unicode (or Tab)" })
 end
 
 return M

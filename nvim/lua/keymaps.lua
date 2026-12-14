@@ -138,7 +138,7 @@ vim.keymap.set("n", "vK", ":help!<CR>", { noremap = true, silent = true })
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("lsp-attach-keymaps", { clear = true }),
   callback = function(event)
-    local opts = { buffer = event.buf, silent = true }
+    local opts = { buf = event.buf, silent = true }
     vim.keymap.set("n", "<leader>k", function()
       vim.diagnostic.open_float({ border = "single" })
     end, vim.tbl_extend("force", opts, { desc = "Show diagnostic" }))
@@ -159,7 +159,7 @@ vim.api.nvim_create_autocmd("BufEnter", {
     vim.keymap.set("n", "<leader>cr", function()
       vim.cmd("write")
       vim.fn.jobstart({ "love", root }, { detach = true })
-    end, { buffer = true, desc = "Run Love2D game" })
+    end, { buf = 0, desc = "Run Love2D game" })
   end,
 })
 

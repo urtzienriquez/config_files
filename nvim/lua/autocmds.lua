@@ -63,7 +63,7 @@ vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("man-page", { clear = true }),
   pattern = "man",
   callback = function()
-    vim.keymap.del("n", "q", { buffer = true })
+    vim.keymap.del("n", "q", { buf = 0 })
   end,
   desc = "Remove q-to-close in man pages",
 })
@@ -88,7 +88,7 @@ vim.api.nvim_create_autocmd("FileType", {
           vim.notify("No manual entry for '" .. word .. "'", vim.log.levels.WARN)
         end
       end
-    end, { buffer = true, desc = "Show man page or bash help" })
+    end, { buf = 0, desc = "Show man page or bash help" })
   end,
   desc = "K shows man page or bash builtin help in shell files",
 })
@@ -143,7 +143,7 @@ vim.api.nvim_create_autocmd("FileType", {
     local function up_motion()
       return vim.v.count == 0 and "gk" or "k"
     end
-    local opts = { buffer = true, expr = true }
+    local opts = { buf = 0, expr = true }
     vim.keymap.set(
       "n",
       "j",

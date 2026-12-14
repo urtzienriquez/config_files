@@ -27,11 +27,11 @@ local function setup()
         return "<Ignore>"
       end, { expr = true, desc = "Prev hunk" })
 
-      vim.keymap.set("n", "<leader>gS", gs.preview_hunk, { buffer = bufnr, desc = "Git diff (hunk)" })
-      vim.keymap.set("n", "<leader>gR", gs.reset_hunk, { buffer = bufnr, desc = "Reset hunk" })
+      vim.keymap.set("n", "<leader>gS", gs.preview_hunk, { buf = bufnr, desc = "Git diff (hunk)" })
+      vim.keymap.set("n", "<leader>gR", gs.reset_hunk, { buf = bufnr, desc = "Reset hunk" })
       vim.keymap.set("v", "<leader>gR", function()
         gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
-      end, { buffer = bufnr, desc = "Reset selection" })
+      end, { buf = bufnr, desc = "Reset selection" })
     end,
   })
 end

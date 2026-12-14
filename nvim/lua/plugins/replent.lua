@@ -18,7 +18,7 @@ require("on_require")("replent.config", function(config)
     on_attach = function(buf, lang)
       local replent = require("replent")
       local function map(mode, lhs, rhs, desc)
-        vim.keymap.set(mode, lhs, rhs, { buffer = buf, desc = desc })
+        vim.keymap.set(mode, lhs, rhs, { buf = buf, desc = desc })
       end
       -- <leader>r: the REPL, the same keys in every language
       map("n", "<leader>ro", replent.start, "Start the REPL")

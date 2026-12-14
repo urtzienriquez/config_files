@@ -29,6 +29,6 @@ return {
   init_options = {},
   on_attach = function(client, buf)
     vim.lsp.codelens.enable(true, { bufnr = buf })
-    vim.keymap.set("n", "grl", vim.lsp.codelens.run, { buffer = buf, desc = "Run code lens" })
+    vim.keymap.set("n", "grl", vim.lsp.codelens.run, { buf = buf, desc = "Run code lens" })
   end,
 }

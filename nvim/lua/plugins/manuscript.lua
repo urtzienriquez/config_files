@@ -9,7 +9,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "rnoweb", "jnoweb", "tex", "plaintex", "rmd" },
   callback = function(ev)
     local function map(lhs, cmd, desc)
-      vim.keymap.set("n", lhs, cmd, { buffer = ev.buf, desc = desc })
+      vim.keymap.set("n", lhs, cmd, { buf = ev.buf, desc = desc })
     end
     local function prompt(lhs, cmd, desc)
       map(lhs, ":" .. cmd .. " ", desc)
@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "r",
   callback = function(ev)
     if require("manuscript.figure").of_script(vim.api.nvim_buf_get_name(ev.buf)) then
-      vim.keymap.set("n", "<leader>mb", ":Manuscript build ", { buffer = ev.buf, desc = "Build this figure... (R, then LaTeX)" })
+      vim.keymap.set("n", "<leader>mb", ":Manuscript build ", { buf = ev.buf, desc = "Build this figure... (R, then LaTeX)" })
     end
   end,
 })

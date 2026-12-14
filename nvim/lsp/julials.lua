@@ -69,7 +69,7 @@ return {
         end
         if vim.fn.isdirectory(path) == 1 then
           params.workspaceFolders = params.workspaceFolders or {}
-          table.insert(params.workspaceFolders, { uri = vim.uri_from_fname(path), name = vim.fs.basename(path) })
+          table.insert(params.workspaceFolders, { uri = vim.uri.from_fname(path), name = vim.fs.basename(path) })
         end
       end
     end

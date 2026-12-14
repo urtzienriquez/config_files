@@ -1,4 +1,4 @@
-local opts = { silent = true, buffer = true }
+local opts = { silent = true, buf = 0 }
 
 vim.keymap.set('n', 't', '<Cmd>call dirvish#open("tabedit", 0)<CR>', opts)
 vim.keymap.set('x', 't', '<Cmd>call dirvish#open("tabedit", 0)<CR>', opts)
@@ -20,11 +20,11 @@ vim.api.nvim_buf_create_user_command(0, "DirvishMkdir", function(o) dirvish.mkdi
 vim.api.nvim_buf_create_user_command(0, "DirvishRename", function(o) dirvish.rename(o.args) end, { nargs = 1 })
 
 -- not silent: the pre-typed command line must stay visible
-vim.keymap.set("n", "mf", ":DirvishMkfile ", { buffer = true })
-vim.keymap.set("n", "md", ":DirvishMkdir ", { buffer = true })
+vim.keymap.set("n", "mf", ":DirvishMkfile ", { buf = 0 })
+vim.keymap.set("n", "md", ":DirvishMkdir ", { buf = 0 })
 vim.keymap.set("n", "r", function()
   return ":DirvishRename " .. dirvish.current_name()
-end, { buffer = true, expr = true, replace_keycodes = false })
+end, { buf = 0, expr = true, replace_keycodes = false })
 vim.keymap.set("n", "cp", dirvish.copy, opts)
 vim.keymap.set("n", "mv", dirvish.move, opts)
 vim.keymap.set("n", "dd", dirvish.remove, opts)

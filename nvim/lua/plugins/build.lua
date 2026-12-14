@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd("User", {
   pattern = "BuildAttach",
   callback = function(ev)
     local function map(lhs, cmd, desc)
-      vim.keymap.set("n", lhs, "<Cmd>Build " .. cmd .. "<CR>", { buffer = ev.data.buf, desc = desc })
+      vim.keymap.set("n", lhs, "<Cmd>Build " .. cmd .. "<CR>", { buf = ev.data.buf, desc = desc })
     end
     map("<leader>cc", "", "Build")
     map("<leader>ca", "args", "Args to build")

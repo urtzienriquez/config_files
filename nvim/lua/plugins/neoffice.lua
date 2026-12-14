@@ -13,7 +13,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "neoffice",
   callback = function(ev)
     local function map(lhs, cmd, desc, mode)
-      vim.keymap.set(mode or "n", lhs, cmd, { buffer = ev.buf, desc = desc })
+      vim.keymap.set(mode or "n", lhs, cmd, { buf = ev.buf, desc = desc })
     end
     local function prompt(lhs, cmd, desc)
       map(lhs, ":" .. cmd .. " ", desc)
