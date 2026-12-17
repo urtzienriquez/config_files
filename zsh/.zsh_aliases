@@ -683,3 +683,6 @@ zotero() {
             ;;
     esac
 }
+
+# NeoMutt: react to Esc instantly (ncurses waits 1s by default)
+alias mail='ESCDELAY=25 neomutt'
