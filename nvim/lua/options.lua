@@ -16,6 +16,7 @@ end
 
 -- misc options
 vim.o.mouse = ""
+vim.o.swapfile = false
 vim.o.shell = "/usr/bin/zsh"
 -- load ~/.config/zsh/.zsh_aliases, from ~/.zshenv
 vim.env.NVIM_ZSH_ALIASES = "1"
