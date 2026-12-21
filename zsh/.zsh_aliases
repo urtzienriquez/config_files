@@ -1,33 +1,8 @@
 # reload zsh
 alias zr='source ~/.config/zsh/.zshrc'
 
-# neovim alternative config aliases
-alias vim-neoffice='NVIM_APPNAME=nvim_neoffice nvim'
-
 # edit files in neovim from inside neovim's terminal with "e"
 alias e='nvim --server "$NVIM" --remote'
-
-# nv switcher
-function vims() {
-  local items=("default" "normal" "neoffice")
-  local config
-  config=$(printf "%s\n" "${items[@]}" | fzf --prompt=" config: " --height=20% --layout=reverse --border --exit-0)
-  if [[ -z $config ]]; then
-    echo "Nothing selected"
-    return 0
-  fi
-  case $config in
-    default)
-      nvim --clean "$@"
-      ;;
-    normal)
-      nvim "$@"
-      ;;
-    *)
-      NVIM_APPNAME="nvim_$config" nvim "$@"
-      ;;
-  esac
-}
 
 # view with neovim
 alias view='nvim -R'
