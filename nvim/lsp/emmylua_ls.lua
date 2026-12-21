@@ -15,7 +15,7 @@ return {
         ),
       },
       diagnostics = {
-        globals = { "vim" },
+        globals = { "vim", "rextty" },
       },
     },
   },
