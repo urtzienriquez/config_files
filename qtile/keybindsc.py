@@ -203,6 +203,18 @@ def toggle_colorscheme(qtile):
         ]
     )
 
+    # GTK3 apps (e.g. gcr-prompter used by pinentry-gnome3) ignore color-scheme
+    # and only follow gtk-theme, so keep it in sync.
+    subprocess.run(
+        [
+            "gsettings",
+            "set",
+            "org.gnome.desktop.interface",
+            "gtk-theme",
+            "Adwaita-dark" if is_dark else "Adwaita",
+        ]
+    )
+
     # Notify success
     notify("Theme Toggled", f"Switched to {notification}")
 
