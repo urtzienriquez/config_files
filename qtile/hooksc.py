@@ -107,6 +107,26 @@ def tile_maximized_apps(window):
         window.disable_floating()
 
 
+# R's X11 plot device draws at its default size and then misses the resize
+# that tiling sends (Xlib has already queued the event, so R's prompt loop
+# never wakes up) until another X event arrives, e.g. a key press. Send it a
+# fresh resize after the tiling one: shrink by 1 px, then lay out again
+def _nudge(window):
+    if window.group is None or window.wid not in qtile.windows_map:
+        return
+    window.place(
+        window.x, window.y, window.width, max(window.height - 1, 1),
+        window.borderwidth, window.bordercolor,
+    )
+    window.group.layout_all()
+
+
+@hook.subscribe.client_managed
+def redraw_r_plots(window):
+    if "r_x11" in (window.get_wm_class() or []):
+        qtile.call_later(0.3, _nudge, window)
+
+
 @hook.subscribe.client_name_updated
 def shorten_pdf_names(window):
     if window.name and ".pdf" in window.name.lower():
