@@ -12,6 +12,8 @@ QTILE_DIR=/home/urtzi/.config/qtile
 dbus-update-activation-environment --systemd \
     WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
     XCURSOR_THEME XCURSOR_SIZE PATH
+# Own unit, so restarting rex (or closing a terminal) can't kill it.
+systemctl --user start --no-block protonmail-bridge.service
 systemctl --user reset-failed dunst.service 2>/dev/null
 
 # monitor layout (~/.config/kanshi/config) and external-monitor gamma
