@@ -18,3 +18,10 @@
     background = "#17191e"
     foreground = "#cf9c96"
     frame_color = "#cf9c96"
+
+# Hide Claude Code notifications forwarded by rextty
+[claude_code]
+    appname = rextty
+    summary = "claude-code*"
+    skip_display = true
+    history_ignore = true
