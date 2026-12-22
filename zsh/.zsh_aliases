@@ -7,6 +7,9 @@ alias e='nvim --server "$NVIM" --remote'
 # view with neovim
 alias view='nvim -R'
 
+# chafa with kitty image protocol
+alias ch='chafa -f kitty'
+
 # update neovim
 vimup() {
     local nvim_dir="/home/urtzi/Documents/GitHub/neovim/"
