@@ -6,8 +6,10 @@ end
 vim.g.minibuffer = {
   dynamic_window_resize = false,
   cmd = {
+    enabled = true,
     autotrigger = false,
     dynamic_height = true,
+    max_height = 15,
   },
 }
 
